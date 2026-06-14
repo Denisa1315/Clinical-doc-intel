@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: cdis_db
+    restart: always
+    environment:
+      POSTGRES_USER: cdis_admin
+      POSTGRES_PASSWORD: SecretPassword123!
+      POSTGRES_DB: cdis_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cdis_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cdis_backend
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://cdis_admin:SecretPassword123!@db:5432/cdis_db
+      - JWT_SECRET=super-secret-key-change-in-production-1234567890
+      # Ollama configuration:
+      # host.docker.internal allows access to Ollama running on the macOS host
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=llama3
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - cdis_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cdis_frontend
+    restart: always
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - cdis_network
+
+volumes:
+  postgres_data:
+
+networks:
+  cdis_network:
+    driver: bridge

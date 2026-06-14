@@ -1,0 +1,79 @@
+{
+  "chest_pain": {
+    "display_name": "Chest Pain",
+    "required_fields": [
+      "duration",
+      "severity",
+      "radiation",
+      "associated_symptoms",
+      "trigger_factors",
+      "medical_history"
+    ],
+    "critical": true
+  },
+  "fever": {
+    "display_name": "Fever",
+    "required_fields": [
+      "duration",
+      "temperature",
+      "associated_symptoms",
+      "travel_history",
+      "medication_history"
+    ],
+    "critical": false
+  },
+  "headache": {
+    "display_name": "Headache",
+    "required_fields": [
+      "duration",
+      "severity",
+      "frequency",
+      "associated_symptoms"
+    ],
+    "critical": false
+  },
+  "shortness_of_breath": {
+    "display_name": "Shortness of Breath",
+    "required_fields": [
+      "duration",
+      "severity",
+      "trigger_factors",
+      "smoking_history",
+      "associated_symptoms"
+    ],
+    "critical": true
+  },
+  "stroke_symptoms": {
+    "display_name": "Stroke Symptoms",
+    "required_fields": [
+      "duration",
+      "facial_symmetry",
+      "arm_drift",
+      "speech_difficulty",
+      "neurological_assessment"
+    ],
+    "critical": true
+  },
+  "neurological_symptoms": {
+    "display_name": "Neurological Symptoms",
+    "required_fields": [
+      "duration",
+      "severity",
+      "motor_function",
+      "sensory_function",
+      "family_history"
+    ],
+    "critical": true
+  },
+  "default": {
+    "display_name": "General Encounter",
+    "required_fields": [
+      "duration",
+      "severity",
+      "symptom",
+      "medications",
+      "family_history"
+    ],
+    "critical": false
+  }
+}
